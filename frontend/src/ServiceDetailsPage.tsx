@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import ServiceAvailability from './ServiceAvailability'
 import { describeDelivery, type ServiceDelivery } from './serviceDelivery'
+import { findCatalogCategory } from './catalogCategories'
 
 type ServiceDetails = ServiceDelivery & {
   name: string
@@ -61,7 +62,7 @@ export default function ServiceDetailsPage({ id, backHref }: { id: string; backH
         <p role="alert">Tjänsten kunde inte hämtas. Försök igen senare.</p>
       )}
       {result.status === 'success' && (
-        <article className="service-detail">
+        <article className="service-detail" data-category-tone={findCatalogCategory(result.service.category)?.key}>
           <div className="detail-copy">
             <p className="category-label">{result.service.category}</p>
             <h1>{result.service.name}</h1>
@@ -73,9 +74,12 @@ export default function ServiceDetailsPage({ id, backHref }: { id: string; backH
               </p>
             )}
             {describeDelivery(result.service) && <p className="service-location">{describeDelivery(result.service)}</p>}
-            <p className="service-description">{result.service.description}</p>
           </div>
           <ServiceAvailability key={id} serviceId={id} />
+          <section className="detail-description" aria-labelledby="description-heading">
+            <h2 id="description-heading">Om tjänsten</h2>
+            <p className="service-description">{result.service.description}</p>
+          </section>
         </article>
       )}
     </main>

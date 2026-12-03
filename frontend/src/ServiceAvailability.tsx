@@ -153,7 +153,7 @@ export default function ServiceAvailability({ serviceId, managed = false }: { se
             </p>
           )}
           {(managed || state.times.length > 0) && (
-            <p>Tidszon: {bookingTimeZone}</p>
+            <p className="availability-timezone">Tidszon: {bookingTimeZone}</p>
           )}
           {managed && (
             <form onSubmit={addTime}>
@@ -168,11 +168,15 @@ export default function ServiceAvailability({ serviceId, managed = false }: { se
           )}
           {state.times.length === 0 ? <p>Inga kommande lediga tider.</p> : (
             <ul className="availability-times">
-              {state.times.map((time) => {
+              {state.times.map((time, index) => {
                 const label = formatBookingTime(time.startsAt, time.endsAt)
+                const isNext = !managed && index === 0
                 return (
-                  <li key={time.id}>
-                    <span>{label}</span>
+                  <li key={time.id} className={isNext ? 'next-availability' : undefined}>
+                    <span className="availability-time">
+                      {isNext && <span className="next-availability-label">Nästa lediga tid</span>}
+                      <time dateTime={time.startsAt}>{label}</time>
+                    </span>
                     {managed ? (
                       <button type="button" className="secondary" disabled={pending}
                         aria-label={`Ta bort tid ${label}`} onClick={() => void removeTime(time.id)}>

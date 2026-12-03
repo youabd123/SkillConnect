@@ -625,6 +625,8 @@ button:disabled {
 .service-detail {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-areas: 'summary booking' 'description booking';
+  grid-template-rows: auto 1fr;
   align-items: start;
   gap: 1rem;
 }
@@ -638,6 +640,24 @@ button:disabled {
   margin: 1rem 0 0.5rem;
 }
 
+.detail-copy {
+  grid-area: summary;
+  background: var(--category-soft);
+  color: var(--category-ink);
+}
+
+.detail-copy .category-label {
+  background: var(--paper);
+}
+
+.detail-description {
+  grid-area: description;
+  padding: clamp(1rem, 3.5vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1.05rem;
+  background: var(--paper);
+}
+
 .service-description {
   margin: 0;
   color: var(--muted);
@@ -646,7 +666,43 @@ button:disabled {
 }
 
 .service-detail > .availability {
+  grid-area: booking;
   margin: 0;
+  border-top: 3px solid var(--category-strong);
+}
+
+.service-detail .availability-timezone {
+  margin: -0.3rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.service-detail .availability-times li {
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+}
+
+.service-detail .availability-times .next-availability {
+  border-color: var(--category-strong);
+  background: var(--category-soft);
+}
+
+.availability-time {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 650;
+}
+
+.next-availability-label {
+  color: var(--category-ink);
+  font-size: 0.8rem;
+}
+
+.service-detail .availability-times button {
+  min-width: 5rem;
+  margin-left: auto;
 }
 
 .services > li {
@@ -747,6 +803,15 @@ button:disabled {
   .catalog-hero,
   .service-detail {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-detail {
+    grid-template-areas: 'summary' 'booking' 'description';
+    grid-template-rows: auto;
+  }
+
+  .service-detail .availability-times button {
+    flex: 1 1 5rem;
   }
 
   .hero-art {
